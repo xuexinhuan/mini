@@ -1,0 +1,39 @@
+<view wx:if="{{dish}}" class="page safe-bottom">
+  <view class="hero">
+    <view class="hero-badge">{{dish.categoryName}}</view>
+    <view class="hero-title">{{dish.name}}</view>
+    <view class="hero-meta">
+      <text wx:if="{{dish.sales}}" class="meta">月售 {{dish.sales}}</text>
+      <text class="meta">辣度 {{spicyText}}</text>
+      <text wx:if="{{dish.tag}}" class="meta tag">{{dish.tag}}</text>
+    </view>
+    <view class="hero-price">¥{{dish.price}}</view>
+  </view>
+
+  <view wx:if="{{promoBadge}}" class="card mk-mini">
+    <text class="mk-mini-label">营销</text>
+    <text class="mk-mini-text">本菜参与「{{promoBadge}}」，结算自动抵扣</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">介绍</view>
+    <view class="card-body">{{dish.detail || dish.desc}}</view>
+    <view class="card-sub">{{dish.desc}}</view>
+  </view>
+
+  <view class="card row">
+    <text class="card-title">收藏</text>
+    <view class="fav-btn {{favMap[dish.id] ? 'fav-btn--on' : ''}}" bindtap="onToggleFav">
+      {{favMap[dish.id] ? '已收藏' : '加入收藏'}}
+    </view>
+  </view>
+
+  <view class="bottom">
+    <view class="stepper">
+      <view wx:if="{{qty > 0}}" class="step-btn" bindtap="onMinus">−</view>
+      <text wx:if="{{qty > 0}}" class="step-qty">{{qty}}</text>
+      <view class="step-btn step-btn--add" bindtap="onAdd">加入购物车</view>
+    </view>
+    <button class="btn-primary cart-btn" bindtap="goCart">去购物车</button>
+  </view>
+</view>

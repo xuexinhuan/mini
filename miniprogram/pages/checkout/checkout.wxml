@@ -1,0 +1,116 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="card">
+    <view class="card-title">用餐方式</view>
+    <radio-group class="radio-group" bindchange="onServiceChange">
+      <label class="radio-line">
+        <radio value="dine" checked="{{serviceType === 'dine'}}" color="#C45C26" />
+        <text>堂食（店内就餐）</text>
+      </label>
+      <label class="radio-line">
+        <radio value="pickup" checked="{{serviceType === 'pickup'}}" color="#C45C26" />
+        <text>自提（到店取餐）</text>
+      </label>
+    </radio-group>
+    <view wx:if="{{serviceType === 'dine'}}" class="field">
+      <text class="field-label">桌号</text>
+      <input
+        class="field-input"
+        type="number"
+        maxlength="2"
+        placeholder="1–99"
+        value="{{tableNo}}"
+        bindinput="onTableInput"
+      />
+    </view>
+    <view wx:if="{{serviceType === 'pickup'}}" class="pickup">{{pickupAddr}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">联系人</view>
+    <input class="input" placeholder="姓名" value="{{name}}" bindinput="onNameInput" />
+    <input class="input" type="number" maxlength="11" placeholder="手机号" value="{{phone}}" bindinput="onPhoneInput" />
+  </view>
+
+  <view class="card">
+    <view class="card-title">营销活动</view>
+    <view wx:if="{{hasMarketing}}" class="mk-list">
+      <view wx:for="{{marketingRows}}" wx:key="key" class="mk-row">
+        <view class="mk-text">
+          <text class="mk-title">{{item.lineTitle}}</text>
+          <text class="mk-sub">{{item.lineSub}}</text>
+        </view>
+        <text class="mk-amt">−¥{{item.amount}}</text>
+      </view>
+      <view class="mk-total">
+        <text>活动合计减免</text>
+        <text class="mk-amt">−¥{{marketingSumText}}</text>
+      </view>
+    </view>
+    <view wx:else class="mk-empty">暂无可用活动（可加购活动菜品试试）</view>
+    <view class="mk-link" bindtap="goMarketing">查看全部活动规则 ›</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">优惠券</view>
+    <picker mode="selector" range="{{coupons}}" range-key="title" value="{{couponIndex}}" bindchange="onCouponChange">
+      <view class="picker-line">
+        <text>{{coupons[couponIndex].title}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+    <view wx:if="{{couponHint}}" class="coupon-hint">{{couponHint}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">商品清单</view>
+    <view wx:for="{{lines}}" wx:key="dishId" class="row">
+      <text class="row-name">{{item.name}}</text>
+      <text class="row-meta">×{{item.qty}}</text>
+      <text class="row-price">¥{{item.subtotal}}</text>
+    </view>
+    <view class="bill">
+      <view class="bill-row">
+        <text>商品小计</text>
+        <text>¥{{goodsText}}</text>
+      </view>
+      <view wx:if="{{hasMarketing}}" class="bill-row sub">
+        <text>营销活动</text>
+        <text>−¥{{marketingSumText}}</text>
+      </view>
+      <view wx:if="{{hasCouponDiscount}}" class="bill-row sub">
+        <text>优惠券</text>
+        <text>−¥{{discountText}}</text>
+      </view>
+      <view class="sum-row">
+        <text>应付</text>
+        <text class="sum">¥{{totalText}}</text>
+      </view>
+      <view class="bill-row muted">
+        <text>本单预计获得积分</text>
+        <text class="pts">{{expectedPoints}} 分</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">备注</view>
+    <textarea
+      class="textarea"
+      placeholder="口味、忌口等（选填）"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="120"
+      auto-height
+    />
+  </view>
+
+  <view class="pad"></view>
+</scroll-view>
+
+<view class="bottom safe-bottom">
+  <view class="bottom-sum">
+    <text class="bottom-label">应付</text>
+    <text class="bottom-total">¥{{totalText}}</text>
+  </view>
+  <button class="btn-primary bottom-btn" bindtap="onSubmit">提交订单</button>
+</view>

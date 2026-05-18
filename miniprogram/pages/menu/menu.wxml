@@ -1,0 +1,128 @@
+<view class="page">
+  <view class="top">
+    <view class="search-row">
+      <view class="search-box">
+        <text class="search-icon">⌕</text>
+        <input
+          class="search-input"
+          placeholder="搜菜名、口味、标签"
+          confirm-type="search"
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+        />
+        <text wx:if="{{searchKeyword}}" class="search-clear" bindtap="onClearSearch">清除</text>
+      </view>
+      <view class="fav-filter {{onlyFav ? 'fav-filter--on' : ''}}" bindtap="onToggleOnlyFav">收藏</view>
+    </view>
+
+    <swiper
+      wx:if="{{marketingBanners.length}}"
+      class="m-swiper"
+      autoplay
+      circular
+      interval="4200"
+      indicator-dots="{{true}}"
+      indicator-color="rgba(255,255,255,0.35)"
+      indicator-active-color="#ffffff"
+    >
+      <swiper-item wx:for="{{marketingBanners}}" wx:key="id">
+        <view class="m-card m-card--{{item.theme}}" bindtap="goMarketing">
+          <text class="m-tag">{{item.tag}}</text>
+          <view class="m-body">
+            <text class="m-title">{{item.title}}</text>
+            <text class="m-sub">{{item.sub}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view wx:if="{{marketingBanners.length}}" class="m-bar">
+      <text class="m-bar-tip">门店营销活动进行中</text>
+      <text class="m-bar-link" catchtap="goMarketing">规则说明 ›</text>
+    </view>
+
+    <view wx:if="{{recentChips.length}}" class="recent-wrap">
+      <text class="recent-label">我常点</text>
+      <scroll-view class="recent-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view
+          wx:for="{{recentChips}}"
+          wx:key="id"
+          class="recent-chip"
+          data-id="{{item.id}}"
+          bindtap="onRecentTap"
+        >{{item.name}}</view>
+      </scroll-view>
+    </view>
+    <view class="banner">今日厨师推荐：番茄牛腩面 · 慢熬汤底</view>
+  </view>
+
+  <view class="layout">
+    <scroll-view wx:if="{{displayCategories.length}}" class="cat-bar" scroll-y enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{displayCategories}}"
+        wx:key="id"
+        class="cat-item {{activeCat === item.id ? 'cat-item--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTapCategory"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <scroll-view
+      wx:if="{{displayCategories.length}}"
+      class="dish-list"
+      scroll-y
+      scroll-into-view="sec-{{activeCat}}"
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <block wx:for="{{displayCategories}}" wx:key="id" wx:for-item="cat">
+        <view class="section" id="sec-{{cat.id}}">
+          <view class="section-title">{{cat.name}}</view>
+          <view wx:for="{{cat.items}}" wx:key="id" wx:for-item="dish" class="dish-card">
+            <view class="dish-head">
+              <view class="dish-title" data-id="{{dish.id}}" bindtap="onOpenDetail">
+                <text class="dish-name">{{dish.name}}</text>
+                <text wx:if="{{dish.sales}}" class="dish-sales">月售 {{dish.sales}}</text>
+              </view>
+              <view
+                class="fav-star {{favMap[dish.id] ? 'fav-star--on' : ''}}"
+                data-id="{{dish.id}}"
+                catchtap="onToggleFav"
+              >{{favMap[dish.id] ? '★' : '☆'}}</view>
+            </view>
+            <view wx:if="{{dish.tag}}" class="dish-tag">{{dish.tag}}</view>
+            <view wx:if="{{promoBadge[dish.id]}}" class="promo-pill">{{promoBadge[dish.id]}}</view>
+            <view class="dish-desc" data-id="{{dish.id}}" bindtap="onOpenDetail">{{dish.desc}}</view>
+            <view class="dish-row">
+              <text class="price">¥{{dish.price}}</text>
+              <view class="stepper">
+                <view
+                  wx:if="{{qtyMap[dish.id] > 0}}"
+                  class="step-btn"
+                  data-id="{{dish.id}}"
+                  catchtap="onMinus"
+                >−</view>
+                <text wx:if="{{qtyMap[dish.id] > 0}}" class="step-qty">{{qtyMap[dish.id]}}</text>
+                <view class="step-btn step-btn--add" data-id="{{dish.id}}" catchtap="onAdd">+</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view class="list-pad"></view>
+    </scroll-view>
+
+    <view wx:else class="empty-menu">
+      <text class="empty-title">没有符合条件的菜品</text>
+      <text class="empty-hint">试试别的关键词，或关闭「收藏」筛选</text>
+    </view>
+  </view>
+
+  <view wx:if="{{cartBadge > 0}}" class="float-cart safe-bottom" bindtap="goCart">
+    <view class="float-inner">
+      <text class="float-count">{{cartBadge}}</text>
+      <text>查看购物车</text>
+    </view>
+  </view>
+</view>

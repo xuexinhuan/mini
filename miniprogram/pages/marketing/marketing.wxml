@@ -1,0 +1,40 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="hero">
+    <view class="hero-title">鲜厨 · 营销活动中心</view>
+    <view class="hero-desc">以下为演示规则，结算页会自动计算优惠明细。</view>
+  </view>
+
+  <view wx:for="{{cards}}" wx:key="id" class="card">
+    <view class="card-head">
+      <text class="card-name">{{item.name}}</text>
+      <text class="card-period">{{item.period}}</text>
+    </view>
+    <view wx:for="{{item.rules}}" wx:for-item="rule" wx:for-index="ridx" wx:key="ridx" class="rule-line">{{rule}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-name">当前菜品直降</text>
+      <text class="card-period">以购物车为准</text>
+    </view>
+    <view wx:for="{{dishPromos}}" wx:key="dishId" class="sku-row">
+      <text class="sku-title">{{item.dishName}}</text>
+      <text class="sku-meta">{{item.campaignTitle}}</text>
+      <text class="sku-off">每份 −¥{{item.perUnitOff}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-name">订单满减档位</text>
+      <text class="card-period">互斥 · 取最大优惠</text>
+    </view>
+    <view wx:for="{{orderPromos}}" wx:key="campaignId" class="sku-row">
+      <text class="sku-title">{{item.title}}</text>
+      <text class="sku-off">减 ¥{{item.offYuan}}</text>
+    </view>
+  </view>
+
+  <button class="btn-primary go-btn" bindtap="goMenu">去点餐</button>
+  <view class="pad"></view>
+</scroll-view>

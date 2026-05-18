@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/cart/cart",
+    "pages/checkout/checkout",
+    "pages/orders/orders",
+    "pages/dish-detail/dish-detail",
+    "pages/order-detail/order-detail",
+    "pages/marketing/marketing",
+    "pages/points/points"
+  ],
+  "window": {
+    "navigationBarTitleText": "鲜厨点餐",
+    "navigationBarBackgroundColor": "#C45C26",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F0E8"
+  },
+  "tabBar": {
+    "color": "#8B7355",
+    "selectedColor": "#C45C26",
+    "backgroundColor": "#FFFBF5",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "点餐",
+        "iconPath": "assets/tab-menu.png",
+        "selectedIconPath": "assets/tab-menu-active.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "assets/tab-cart.png",
+        "selectedIconPath": "assets/tab-cart-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "assets/tab-order.png",
+        "selectedIconPath": "assets/tab-order-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

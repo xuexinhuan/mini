@@ -1,0 +1,178 @@
+.page {
+  min-height: 100vh;
+  background: #f5f0e8;
+  display: flex;
+  flex-direction: column;
+}
+
+.points-strip {
+  flex-shrink: 0;
+  margin: 16rpx 24rpx 0;
+  padding: 24rpx 28rpx;
+  background: linear-gradient(125deg, #2c2416, #4a3d2e);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  color: #fff;
+}
+
+.points-left {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+}
+
+.points-num {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #ffd8b8;
+}
+
+.points-unit {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.points-mid {
+  flex: 1;
+  font-size: 22rpx;
+  opacity: 0.85;
+  line-height: 1.35;
+}
+
+.points-go {
+  font-size: 24rpx;
+  color: #ffd8b8;
+  font-weight: 600;
+}
+
+.empty {
+  flex: 1;
+  padding: 80rpx 48rpx 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2c2416;
+}
+
+.empty-hint {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #8b7355;
+  text-align: center;
+}
+
+.empty-btn {
+  margin-top: 48rpx;
+  width: 320rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  padding: 20rpx 24rpx 0;
+  box-sizing: border-box;
+}
+
+.order {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(44, 36, 22, 0.06);
+  position: relative;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-id {
+  font-size: 24rpx;
+  color: #8b7355;
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #c45c26;
+}
+
+.order-time {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #a8947a;
+}
+
+.order-points {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #2d8a5e;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #2c2416;
+}
+
+.line-qty {
+  color: #8b7355;
+}
+
+.order-foot {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0ebe4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.customer {
+  font-size: 24rpx;
+  color: #5c4f3d;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 16rpx;
+}
+
+.total {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #c45c26;
+}
+
+.remark {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8b7355;
+}
+
+.tap-hint {
+  margin-top: 16rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #c45c26;
+}
+
+.list-pad {
+  height: 40rpx;
+}

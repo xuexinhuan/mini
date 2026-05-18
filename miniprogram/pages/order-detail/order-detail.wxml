@@ -1,0 +1,62 @@
+<view wx:if="{{order}}" class="page safe-bottom">
+  <view class="head">
+    <view class="status">{{order.status}}</view>
+    <view class="time">{{timeText}}</view>
+    <view class="id">{{order.id}}</view>
+    <view class="eta">{{etaText}}</view>
+  </view>
+
+  <view wx:if="{{showPoints}}" class="points-ribbon">
+    <text class="points-ribbon-main">本单获得 {{pointsEarned}} 积分</text>
+    <text class="points-ribbon-sub">已计入账户，可在「订单」页查看余额与明细</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">取餐信息</view>
+    <view class="line strong">{{order.serviceLabel || order.address}}</view>
+    <view wx:if="{{order.tableNo}}" class="line">桌号：{{order.tableNo}}</view>
+    <view wx:if="{{order.pickupAddr}}" class="line sub">{{order.pickupAddr}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">联系人</view>
+    <view class="line">{{order.customer.name}} · {{order.customer.phone}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">商品</view>
+    <view wx:for="{{order.lines}}" wx:key="dishId" wx:for-item="line" class="goods-row">
+      <text class="g-name">{{line.name}}</text>
+      <text class="g-qty">×{{line.qty}}</text>
+      <text class="g-price">¥{{line.subtotal}}</text>
+    </view>
+    <view wx:if="{{showMarketing}}" class="fee-block">
+      <view class="fee-title">营销活动</view>
+      <view wx:for="{{marketingRows}}" wx:key="key" class="fee-row">
+        <text class="fee-name">{{item.campaignTitle}} · {{item.label}}</text>
+        <text class="fee-amt">−¥{{item.amount}}</text>
+      </view>
+      <view class="fee-row total">
+        <text>活动合计</text>
+        <text class="fee-amt">−¥{{marketingSumText}}</text>
+      </view>
+    </view>
+    <view wx:if="{{showCoupon}}" class="fee-row single">
+      <text class="fee-name">优惠券</text>
+      <text class="fee-amt">−¥{{couponDiscountText}}</text>
+    </view>
+    <view class="sum">实付 <text class="pay">¥{{order.payYuan != null ? order.payYuan : order.totalYuan}}</text></view>
+  </view>
+
+  <view wx:if="{{order.remark}}" class="card">
+    <view class="card-title">备注</view>
+    <view class="line">{{order.remark}}</view>
+  </view>
+
+  <view class="card hint">演示数据保存在本机；对接后端后可展示物流与退款进度。</view>
+
+  <view class="actions">
+    <button wx:if="{{canReorder}}" class="btn ghost" bindtap="onReorder">再来一单</button>
+    <button wx:if="{{canComplete}}" class="btn-primary btn" bindtap="onComplete">确认已取餐 / 完成</button>
+  </view>
+</view>

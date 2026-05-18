@@ -1,0 +1,31 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="hero">
+    <view class="hero-label">当前可用积分</view>
+    <view class="hero-val">{{balance}}</view>
+    <view class="hero-tip">演示数据仅存本机；对接会员系统后可同步云端。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">积分规则</view>
+    <view class="rule">每实付 1 元积 1 分（向下取整），实付不足 1 元但大于 0 记 1 分。</view>
+    <view class="rule">下单成功后自动入账，与营销活动、优惠券的实付金额一致。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">积分明细</view>
+    <view wx:if="{{ledger.length === 0}}" class="empty">暂无记录，去下一单即可获得积分</view>
+    <view wx:for="{{ledger}}" wx:key="id" class="row">
+      <view class="row-main">
+        <text class="row-title">{{item.title}}</text>
+        <text class="row-time">{{item.timeText}}</text>
+        <text wx:if="{{item.remark}}" class="row-sub">{{item.remark}}</text>
+      </view>
+      <view class="row-right">
+        <text class="row-delta {{item.delta > 0 ? 'plus' : 'minus'}}">{{item.deltaText}}</text>
+        <text class="row-after">余 {{item.balanceAfter}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="pad"></view>
+</scroll-view>

@@ -1,0 +1,42 @@
+<view class="page safe-bottom">
+  <view wx:if="{{empty}}" class="empty">
+    <view class="empty-title">购物车是空的</view>
+    <view class="empty-hint">去菜单里选几道喜欢的菜吧</view>
+    <button class="btn-primary empty-btn" bindtap="goMenu">去点餐</button>
+  </view>
+
+  <block wx:else>
+    <view class="toolbar">
+      <text class="toolbar-title">已选商品</text>
+      <text class="toolbar-clear" bindtap="onClear">清空</text>
+    </view>
+
+    <view class="mk-tip" bindtap="goMarketing">
+      <text class="mk-tip-text">结算自动享受菜品直降与满减活动</text>
+      <text class="mk-tip-link">活动 ›</text>
+    </view>
+
+    <scroll-view class="list" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{lines}}" wx:key="dishId" class="line">
+        <view class="line-info">
+          <view class="line-name">{{item.name}}</view>
+          <view class="line-price">¥{{item.price}} × {{item.qty}}</view>
+        </view>
+        <view class="stepper">
+          <view class="step-btn" data-id="{{item.dishId}}" bindtap="onMinus">−</view>
+          <text class="step-qty">{{item.qty}}</text>
+          <view class="step-btn step-btn--add" data-id="{{item.dishId}}" bindtap="onAdd">+</view>
+        </view>
+      </view>
+      <view class="list-pad"></view>
+    </scroll-view>
+
+    <view class="bar">
+      <view class="bar-sum">
+        <text class="bar-label">合计</text>
+        <text class="bar-total">¥{{totalText}}</text>
+      </view>
+      <button class="btn-primary bar-btn" bindtap="goCheckout">去结算</button>
+    </view>
+  </block>
+</view>
