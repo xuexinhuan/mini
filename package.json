@@ -1,0 +1,15 @@
+{
+  "name": "order-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat Miniprogram restaurant ordering demo - dev tooling",
+  "scripts": {
+    "lint": "eslint miniprogram/",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0"
+  }
+}
